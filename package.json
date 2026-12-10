@@ -1,0 +1,9 @@
+{
+  "name": "nanyin-gesture-gallery",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite --host 127.0.0.1 --port 5178 --strictPort", "build": "vite build", "preview": "vite preview --host 127.0.0.1 --port 5178 --strictPort" },
+  "dependencies": { "@mediapipe/tasks-vision": "0.10.32", "three": "0.183.2", "lucide": "0.562.0" },
+  "devDependencies": { "vite": "7.3.1" }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="icon" href="data:,">
+
+  <title>古谱新绎｜泉州南音“上四管”声纹可视化</title>
+</head>
+<body>
+<main class="exhibit" id="exhibit">
+  <header class="masthead">
+    <div class="museum"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>泉州南音</span><span class="museum-en" lang="en">QUANZHOU NANYIN</span></div>
+    <div class="mast-actions">
+      <button type="button" class="camera-toggle" id="camera-toggle" aria-pressed="false"><i data-lucide="scan-line"></i><span id="camera-label">开启手势</span></button>
+      <button type="button" class="icon plain fullscreen" id="fullscreen" aria-label="全屏" title="全屏"><i data-lucide="maximize"></i></button>
+    </div>
+  </header>
+  <div class="body-grid">
+    <aside class="sidebar" aria-label="选曲与手势指南">
+      <div class="identity"><h1>古谱新绎</h1><p>泉州南音“上四管”声纹可视化</p></div>
+      <section class="catalogue" aria-labelledby="catalogue-title">
+        <div class="section-head"><h2 id="catalogue-title">选择曲目</h2><span>独奏</span></div>
+        <div id="tracks" class="tracks"></div>
+      </section>
+      <section class="gesture-guide" aria-labelledby="gesture-title">
+        <div class="section-head"><h2 id="gesture-title">手势操作</h2></div>
+        <div class="guide-row"><i data-lucide="move"></i><span>单手慢移</span><span>倾斜声纹</span></div>
+        <div class="guide-row"><i data-lucide="pointer"></i><span>拇指与食指捏合</span><span>下一曲</span></div>
+        <div class="guide-row"><i data-lucide="hand"></i><span>握拳 / 张掌</span><span>爆散 / 聚合</span></div>
+        <p id="camera-message" role="status" aria-live="polite">也可用鼠标拖动声纹。</p>
+      </section>
+    </aside>
+    <section class="visual" aria-label="粒子海报与音轮">
+      <div class="viewport" id="viewport">
+        <div class="halo"></div>
+        <img id="fallback" class="fallback" src="/media/poster-1.webp" alt="">
+        <div id="visual-canvas" aria-hidden="true"></div>
+        <div class="visual-head"><span class="live-dot"></span><span id="visual-state">等待播放</span></div>
+        <div class="instrument-mark"><span id="instrument-en" lang="en">PIPA</span><h2 id="instrument-name">琵琶</h2><span class="instrument-rule"></span><p id="piece-name">四时景</p></div>
+        <div class="view-action"><button type="button" id="burst" aria-pressed="false" title="爆散／聚合"><i data-lucide="sparkles"></i><span>爆散</span></button></div>
+        <div class="camera-mini" id="camera-mini" hidden>
+          <video id="camera-video" autoplay muted playsinline></video><canvas id="camera-overlay" width="320" height="240"></canvas>
+          <span id="hand-status">寻找手掌</span>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="transport" aria-label="音乐播放器">
+    <div class="playing"><img id="now-thumb" src="/media/poster-1.webp" alt=""><div><strong id="now-title">四时景</strong><span id="now-name">琵琶独奏</span></div></div>
+    <div class="play-controls">
+      <button type="button" class="icon plain" id="previous" aria-label="上一曲" title="上一曲"><i data-lucide="skip-back"></i></button>
+      <button type="button" class="icon play" id="play" aria-label="播放" title="播放／暂停"><i data-lucide="play"></i></button>
+      <button type="button" class="icon plain" id="next" aria-label="下一曲" title="下一曲"><i data-lucide="skip-forward"></i></button>
+    </div>
+    <div class="seekbar"><span id="elapsed">00:00</span><input id="seek" aria-label="播放进度" type="range" min="0" max="1" step="0.01" value="0" disabled><span id="duration">00:00</span></div>
+    <div class="volume"><button type="button" class="icon plain" id="mute" aria-label="静音" title="静音／取消静音"><i data-lucide="volume-2"></i></button><input id="volume" aria-label="音量" type="range" min="0" max="1" step="0.01" value="0.8"></div>
+  </section>
+  <audio id="audio" preload="metadata"></audio>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
